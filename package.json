@@ -1,0 +1,13 @@
+{
+  "name": "nexus-harness",
+  "version": "2.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node ./scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
