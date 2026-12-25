@@ -11,7 +11,7 @@ function normalizeEndpoint(baseUrl) {
 }
 
 export class ModelClient {
-  constructor({ baseUrl, model, apiKey, timeoutMs = 45000, maxRounds = 8, onEvent = () => {}, signal, fetchImpl = globalThis.fetch }) {
+  constructor({ baseUrl, model, apiKey, timeoutMs = 45000, maxRounds = 8, onEvent = () => {}, signal, fetchImpl = (input, init) => globalThis.fetch(input, init) }) {
     this.endpoint = normalizeEndpoint(baseUrl);
     this.model = String(model || '').trim();
     this.apiKey = String(apiKey || '').trim();
