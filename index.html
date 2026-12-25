@@ -1,83 +1,22 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Nexus Harness：本地运行的纯前端 AI Harness 演示项目">
-  <meta name="theme-color" content="#eff8f7">
-  <title>Nexus Harness</title>
-  <link rel="stylesheet" href="./src/ui/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Nexus Harness 2.2.0</title><link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="Nexus Harness 首页">
-        <span class="brand-mark">N</span>
-        <span><strong>Nexus Harness</strong><small>LOCAL AGENT WORKBENCH</small></span>
-      </a>
-      <div class="top-meta"><span class="status-dot"></span> 本地沙盒 · 无外部连接</div>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div>
-          <p class="eyebrow">PURE FRONTEND · V2.0</p>
-          <h1>让每一步执行<br><em>都可观察、可恢复。</em></h1>
-          <p class="hero-copy">一个不连接正式站点、不访问真实聊天记录的本地 Harness 基础工作台。</p>
-        </div>
-        <div class="hero-badge"><span>LOCAL</span><strong>Sandbox</strong><small>所有演示工具仅在浏览器内运行</small></div>
-      </section>
-
-      <section class="workspace">
-        <div class="panel task-panel">
-          <div class="panel-heading"><div><p class="eyebrow">01 / TASK</p><h2>创建执行任务</h2></div><span class="tag">本地模拟</span></div>
-          <label for="taskInput">任务说明</label>
-          <textarea id="taskInput" rows="4" placeholder="例如：echo: Hello Nexus，或输入 JSON 工具步骤计划"></textarea>
-          <div class="hint">支持本地指令与 JSON 步骤计划；默认不连接在线模型或外部服务。</div>
-          <div class="actions">
-            <button id="runDemo" class="button primary">运行演示任务</button>
-            <button id="stopRun" class="button secondary" disabled>停止</button>
-          </div>
-          <div class="examples">
-            <span>试试：</span>
-            <button class="example" data-value="echo: Hello Nexus">echo 示例</button>
-            <button class="example" data-value="count: harness">字符统计</button>
-            <button class="example" data-value="time">本地时间</button>
-            <button class="example" data-value='[ {"tool":"echo","args":{"text":"Hello"}}, {"tool":"count","args":{"text":"Nexus"}} ]'>多步骤 JSON</button>
-          </div>
-        </div>
-
-        <div class="panel state-panel">
-          <div class="panel-heading"><div><p class="eyebrow">02 / STATE</p><h2>任务状态</h2></div><span id="statusPill" class="pill idle">空闲</span></div>
-          <div class="state-grid">
-            <div><small>任务 ID</small><strong id="taskId">—</strong></div>
-            <div><small>执行步骤</small><strong id="stepCount">0 / 0</strong></div>
-            <div><small>工具调用</small><strong id="callCount">0</strong></div>
-            <div><small>持久化</small><strong id="persistStatus">待初始化</strong></div>
-          </div>
-          <div class="progress-track"><span id="progressBar"></span></div>
-          <div class="result-box"><small>最近结果</small><pre id="resultOutput">等待任务执行。</pre></div>
-          <div class="actions compact">
-            <button id="restoreTask" class="button secondary">恢复上次任务</button>
-            <button id="clearState" class="button text-button">清除本地状态</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="lower-grid">
-        <div class="panel">
-          <div class="panel-heading"><div><p class="eyebrow">03 / TOOLS</p><h2>工具注册表</h2></div><span class="tag">白名单</span></div>
-          <div id="toolList" class="tool-list"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-heading"><div><p class="eyebrow">04 / LOGS</p><h2>执行日志</h2></div><button id="clearLogs" class="small-button">清空日志</button></div>
-          <ol id="logList" class="log-list"><li class="empty-log">暂无日志</li></ol>
-        </div>
-      </section>
-      <section class="notice"><strong>安全边界</strong><span>默认不包含密钥、不连接微连正式站点、不接入数据库、不读取真实聊天记录；敏感信息检测仅为基础拦截，不能替代安全审计。请勿在任务内容中输入密码、令牌或其他敏感信息。</span></section>
-    </main>
-    <footer> NEXUS HARNESS <span>·</span> 开源开发原型 · v2.0.0</footer>
-  </div>
-  <script type="module" src="./src/ui/app.js"></script>
-</body>
-</html>
+<header><div><div class="eyebrow">PURE FRONTEND · MODEL TOOL LOOP</div><h1>Nexus Harness <span>2.2.0</span></h1><p>用户描述目标 · AI 自主选工具 · 自动执行回传 · 可追踪执行</p></div><div id="status" class="pill">未连接</div></header>
+<main>
+<section class="card config"><h2>模型接口配置</h2><div class="grid">
+<label>API Base URL<input id="baseUrl" value="https://api.openai.com/v1" autocomplete="url"></label>
+<label>模型名称<input id="model" value="gpt-4o-mini" placeholder="例如 gpt-4o-mini"></label>
+<label class="wide">API Key（仅保存在当前页面内存，不写入本地存储）<input id="apiKey" type="password" placeholder="粘贴 API Key" autocomplete="off"></label>
+</div><div class="row"><button id="saveConfig" class="secondary">保存非敏感配置</button><button id="clearKey" class="secondary">清除 Key</button><small id="configHint">请使用支持 OpenAI Chat Completions 与工具调用的接口。</small></div><p class="warning">安全提示：纯前端直连会让 API Key 暴露给浏览器及其运行环境。仅用于个人测试；正式公开部署应改用服务端代理，并在服务端保管密钥。</p>
+</section>
+<section class="card"><h2>告诉 AI 你要完成什么</h2><textarea id="prompt" rows="4" placeholder="例如：帮我计算 (128 × 37) + 945，并解释结果。你只需描述目标，AI 会自行判断是否调用工具，无需手动选择工具。"></textarea><div class="row"><button id="run">让 AI 自动执行任务</button><button id="stop" class="danger" disabled>停止</button><button id="clear" class="secondary">清空记录</button></div><div id="runHint" class="hint">你不需要扮演 AI 或手动调用工具。AI 会自主决定是否调用工具，系统自动执行、回传结果，再由 AI 给出最终回答。</div></section>
+<section class="card"><div class="section-head"><h2>执行轨迹</h2><span id="counter">0 条记录</span></div><div id="trace" class="trace"><div class="empty">尚无执行记录。配置接口后输入任务开始。</div></div></section>
+<section class="card"><h2>最终回答</h2><div id="answer" class="answer">等待任务执行。</div></section>
+<section class="card"><h2>本地工具</h2><div class="tools"><article><b>calculator</b><p>执行受限数学表达式计算，不使用 eval。</p></article><article><b>get_current_time</b><p>返回浏览器当前时间及 ISO 时间戳。</p></article><article><b>text_stats</b><p>统计文本字符数、单词数和行数。</p></article></div></section>
+</main><footer>Nexus Harness 2.2.0 · 静态前端项目 · 不连接微连正式站点、数据库或真实聊天记录</footer>
+<script type="module" src="src/app.js"></script>
+</body></html>
